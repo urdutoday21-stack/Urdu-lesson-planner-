@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Urdu PPT Generator</title>
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #6B21A8;
+  --primary-light: #F3E8FF;
+  --primary-mid: #9333EA;
+  --accent: #0D9488;
+  --accent-light: #CCFBF1;
+  --star-primary: #BE185D;
+  --star-light: #FCE7F3;
+  --danger: #DC2626;
+  --success: #16A34A;
+  --bg: #FAFAF9;
+  --surface: #FFFFFF;
+  --border: #E5E7EB;
+  --text: #111827;
+  --muted: #6B7280;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.urdu {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  direction: rtl;
+  unicode-bidi: bidi-override;
+}
+
+/* HEADER */
+.app-header {
+  background: linear-gradient(135deg, #581C87 0%, #6B21A8 50%, #7C3AED 100%);
+  padding: 24px 24px 20px;
+  color: #fff;
+}
+.app-header.star-theme {
+  background: linear-gradient(135deg, #831843 0%, #BE185D 50%, #DB2777 100%);
+}
+.header-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.header-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.header-title { font-size: 20px; font-weight: 700; }
+.header-sub { font-size: 13px; opacity: 0.8; margin-top: 2px; }
+.skill-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-pill {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* LAYOUT */
+.main-wrap {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 0;
+  min-height: calc(100vh - 130px);
+}
+
+/* SIDEBAR */
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 20px 16px 100px;
+}
+
+.section {
+  margin-bottom: 20px;
+}
+.section-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.8px; color: var(--muted);
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 6px;
+}
+.step-badge {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--primary); color: #fff;
+  font-size: 10px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.step-badge.star { background: var(--star-primary); }
+
+/* SCHOOL BUTTONS */
+.school-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.school-btn {
+  padding: 10px 6px; border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); background: #FAFAFA;
+  cursor: pointer; text-align: center;
+  transition: all 0.15s; font-family: inherit;
+}
+.school-btn:hover { border-color: var(--primary); }
+.school-btn.active-eden { border-color: var(--primary); background: var(--primary-light); }
+.school-btn.active-star { border-color: var(--star-primary); background: var(--star-light); }
+.school-icon { font-size: 20px; display: block; margin-bottom: 4px; }
+.school-name { font-size: 10px; font-weight: 600; line-height: 1.3; color: var(--muted); }
+.school-btn.active-eden .school-name { color: var(--primary); }
+.school-btn.active-star .school-name { color: var(--star-primary); }
+
+/* PPT TYPE */
+.type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.type-btn {
+  padding: 12px 10px; border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); background: #FAFAFA;
+  cursor: pointer; text-align: left; font-family: inherit;
+  transition: all 0.15s;
+}
+.type-btn:hover { border-color: var(--primary); }
+.type-btn.active-eden { border-color: var(--primary); background: var(--primary-light); }
+.type-btn.active-star { border-color: var(--star-primary); background: var(--star-light); }
+.type-icon { font-size: 18px; margin-bottom: 4px; display: block; }
+.type-label { font-size: 12px; font-weight: 700; display: block; }
+.type-btn.active-eden .type-label { color: var(--primary); }
+.type-btn.active-star .type-label { color: var(--star-primary); }
+.type-desc { font-size: 10px; color: var(--muted); display: block; margin-top: 2px; line-height: 1.4; }
+
+/* TOPIC INPUT */
+.topic-input {
+  width: 100%; padding: 10px 12px;
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: #FAFAFA; outline: none; transition: border 0.15s;
+}
+.topic-input:focus { border-color: var(--primary); background: #fff; }
+.topic-input.star:focus { border-color: var(--star-primary); }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.chip {
+  background: var(--primary-light); border: 1px solid #C4B5FD;
+  border-radius: 20px; padding: 3px 9px; font-size: 11px;
+  cursor: pointer; font-family: inherit; color: var(--primary);
+  transition: all 0.15s;
+}
+.chip:hover { background: var(--primary); color: #fff; }
+.chip.star { background: var(--star-light); border-color: #FBCFE8; color: var(--star-primary); }
+.chip.star:hover { background: var(--star-primary); color: #fff; border-color: var(--star-primary); }
+
+/* SETTINGS GRID */
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.setting-item label {
+  display: block; font-size: 10px; font-weight: 700;
+  color: var(--muted); margin-bottom: 4px;
+  text-transform: uppercase; letter-spacing: 0.4px;
+}
+.setting-item select, .setting-item input {
+  width: 100%; padding: 8px 10px;
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  font-family: inherit; font-size: 12px; background: #FAFAFA;
+  outline: none; color: var(--text); transition: border 0.15s;
+}
+.setting-item select:focus, .setting-item input:focus { border-color: var(--primary); background: #fff; }
+
+/* SKILLS */
+.skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.skill-toggle {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 10px; border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); cursor: pointer;
+  background: #FAFAFA; transition: all 0.15s; user-select: none;
+}
+.skill-toggle.on-eden { border-color: var(--primary); background: var(--primary-light); }
+.skill-toggle.on-star { border-color: var(--star-primary); background: var(--star-light); }
+.skill-ico { font-size: 14px; }
+.skill-lbl { font-size: 11px; font-weight: 600; color: var(--muted); flex: 1; }
+.skill-toggle.on-eden .skill-lbl { color: var(--primary); }
+.skill-toggle.on-star .skill-lbl { color: var(--star-primary); }
+.skill-check {
+  width: 14px; height: 14px; border: 1.5px solid var(--border);
+  border-radius: 4px; display: flex; align-items: center; justify-content: center;
+  font-size: 9px; flex-shrink: 0;
+}
+.skill-toggle.on-eden .skill-check { background: var(--primary); border-color: var(--primary); color: #fff; }
+.skill-toggle.on-star .skill-check { background: var(--star-primary); border-color: var(--star-primary); color: #fff; }
+
+/* GENERATE BUTTON */
+.gen-btn {
+  width: 100%; padding: 13px; color: #fff;
+  border: none; border-radius: var(--radius-sm);
+  font-family: inherit; font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 6px;
+}
+.gen-btn.eden { background: var(--primary); }
+.gen-btn.eden:hover:not(:disabled) { background: #581C87; }
+.gen-btn.star { background: var(--star-primary); }
+.gen-btn.star:hover:not(:disabled) { background: #831843; }
+.gen-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.err-msg {
+  background: #FEF2F2; border: 1px solid #FECACA;
+  border-radius: var(--radius-sm); padding: 10px 12px;
+  font-size: 12px; color: var(--danger);
+  margin-top: 8px; display: none;
+}
+
+/* PREVIEW PANEL */
+.preview-panel {
+  background: var(--bg);
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.panel-empty {
+  height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; gap: 12px;
+  color: var(--muted);
+}
+.empty-icon { font-size: 56px; opacity: 0.3; }
+.empty-title { font-size: 16px; font-weight: 600; color: var(--text); }
+.empty-sub { font-size: 13px; }
+
+/* PROGRESS */
+.progress-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+  display: none;
+}
+.progress-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+.progress-bar-wrap { background: #F3F4F6; border-radius: 6px; height: 8px; margin-bottom: 16px; overflow: hidden; }
+.progress-bar { height: 100%; border-radius: 6px; transition: width 0.4s; width: 0; }
+.progress-bar.eden { background: var(--primary); }
+.progress-bar.star { background: var(--star-primary); }
+.progress-steps { display: flex; flex-direction: column; gap: 8px; }
+.progress-step { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+.step-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); flex-shrink: 0; }
+.progress-step.done .step-dot { background: var(--success); }
+.progress-step.active.eden .step-dot { background: var(--primary); }
+.progress-step.active.star .step-dot { background: var(--star-primary); }
+.progress-step.done { color: var(--muted); }
+.progress-step.active.eden { font-weight: 700; color: var(--primary); }
+.progress-step.active.star { font-weight: 700; color: var(--star-primary); }
+
+/* RESULT CARD */
+.result-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+  display: none;
+}
+.result-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.result-check { font-size: 28px; }
+.result-title { font-size: 16px; font-weight: 700; color: var(--success); }
+.result-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.meta-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.meta-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 600;
+}
+.meta-tag.eden { background: var(--primary-light); color: var(--primary); }
+.meta-tag.star { background: var(--star-light); color: var(--star-primary); }
+
+/* SLIDE LIST */
+.slide-list { margin-bottom: 16px; }
+.slide-list-title { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+.slide-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 8px;
+  font-size: 12px; margin-bottom: 3px;
+  background: #FAFAFA; border: 1px solid var(--border);
+}
+.slide-num { font-weight: 700; color: var(--primary); min-width: 22px; font-size: 11px; }
+.slide-num.star { color: var(--star-primary); }
+.slide-badge {
+  font-size: 10px; font-weight: 700; padding: 2px 6px;
+  border-radius: 5px; text-transform: uppercase; flex-shrink: 0;
+}
+.badge-L { background: #DBEAFE; color: #1D4ED8; }
+.badge-S { background: #DCFCE7; color: #15803D; }
+.badge-R { background: #FEF3C7; color: #92400E; }
+.badge-W { background: #FCE7F3; color: #9D174D; }
+.badge-G { background: #EDE9FE; color: #5B21B6; }
+.badge-C { background: #F3F4F6; color: #374151; }
+.badge-V { background: #FFF7ED; color: #9A3412; }
+.slide-text { color: var(--text); flex: 1; }
+.new-tag { font-size: 10px; padding: 1px 6px; border-radius: 5px; background: #FEF3C7; color: #92400E; font-weight: 700; flex-shrink: 0; }
+
+/* DOWNLOAD BUTTONS */
+.dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.dl-btn {
+  padding: 11px; color: #fff; border: none;
+  border-radius: var(--radius-sm); font-family: inherit;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  gap: 6px; transition: all 0.2s;
+}
+.dl-btn.pptx-eden { background: var(--primary); }
+.dl-btn.pptx-eden:hover { background: #581C87; }
+.dl-btn.pptx-star { background: var(--star-primary); }
+.dl-btn.pptx-star:hover { background: #831843; }
+.dl-btn.txt-eden { background: var(--accent); }
+.dl-btn.txt-eden:hover { background: #0F766E; }
+.dl-btn.txt-star { background: #0891B2; }
+.dl-btn.txt-star:hover { background: #0E7490; }
+.dl-btn:disabled { opacity: 0.5; cursor: wait; }
+
+/* SLIDE PREVIEW SECTION */
+.slide-preview-area { margin-top: 20px; }
+.preview-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+.preview-tab {
+  padding: 6px 14px; border-radius: 20px;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  border: 1.5px solid var(--border); background: #FAFAFA;
+  color: var(--muted); transition: all 0.15s;
+}
+.preview-tab.active-eden { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
+.preview-tab.active-star { border-color: var(--star-primary); background: var(--star-light); color: var(--star-primary); }
+.content-panel { display: none; }
+.content-panel.active { display: block; }
+
+/* VOCAB TABLE */
+.vocab-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.vocab-table th {
+  background: var(--primary-light); color: var(--primary);
+  padding: 8px 12px; text-align: left; font-weight: 700;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.vocab-table.star th { background: var(--star-light); color: var(--star-primary); }
+.vocab-table td { padding: 7px 12px; border-bottom: 1px solid var(--border); }
+.vocab-table tr:last-child td { border-bottom: none; }
+.vocab-table .urdu-cell { font-family: 'Noto Nastaliq Urdu', serif; direction: rtl; font-size: 15px; }
+
+/* CONTENT BLOCKS */
+.content-block {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 10px;
+}
+.content-block-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.content-block p { font-size: 13px; line-height: 1.6; }
+.content-block .urdu-line { font-family: 'Noto Nastaliq Urdu', serif; direction: rtl; font-size: 16px; line-height: 2.2; display: block; }
+.qa-item { margin-bottom: 8px; }
+.qa-q { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+.qa-a { font-family: 'Noto Nastaliq Urdu', serif; direction: rtl; font-size: 14px; line-height: 2; display: block; }
+
+@media (max-width: 768px) {
+  .main-wrap { grid-template-columns: 1fr; }
+  .sidebar { padding-bottom: 20px; }
+  .preview-panel { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-header" id="appHeader">
+  <div class="header-top">
+    <div class="header-icon">📚</div>
+    <div>
+      <div class="header-title" id="headerTitle">Urdu PPT Generator</div>
+      <div class="header-sub">AI-powered lesson planner for Urdu language teaching</div>
+    </div>
+  </div>
+  <div class="skill-pills">
+    <span class="skill-pill">🎧 Listening</span>
+    <span class="skill-pill">🗣️ Speaking</span>
+    <span class="skill-pill">📖 Reading</span>
+    <span class="skill-pill">✍️ Writing</span>
+    <span class="skill-pill">📐 Grammar</span>
+    <span class="skill-pill">📝 Vocabulary</span>
+  </div>
+</div>
+
+<div class="main-wrap">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- Step 1: School -->
+    <div class="section">
+      <div class="section-label"><span class="step-badge" id="badge1">1</span> Select School</div>
+      <div class="school-grid">
+        <button class="school-btn active-eden" id="sch-eg" onclick="setSchool('eg')">
+          <span class="school-icon">🏫</span><span class="school-name">Eden Girls<br>Academy</span>
+        </button>
+        <button class="school-btn" id="sch-eb" onclick="setSchool('eb')">
+          <span class="school-icon">🏫</span><span class="school-name">Eden Boys<br>Academy</span>
+        </button>
+        <button class="school-btn" id="sch-st" onclick="setSchool('st')">
+          <span class="school-icon">⭐</span><span class="school-name">Star<br>Academies</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 2: PPT Type -->
+    <div class="section">
+      <div class="section-label"><span class="step-badge" id="badge2">2</span> PPT Type</div>
+      <div class="type-grid">
+        <button class="type-btn active-eden" id="type-lesson" onclick="setType('lesson')">
+          <span class="type-icon">📋</span>
+          <span class="type-label">Lesson PPT</span>
+          <span class="type-desc">26 slides · Do Now → Vocab → 4 skills → Exit</span>
+        </button>
+        <button class="type-btn" id="type-revision" onclick="setType('revision')">
+          <span class="type-icon">🔄</span>
+          <span class="type-label">Revision PPT</span>
+          <span class="type-desc">28 slides · 8 retrieval rounds · Games</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 3: Topic -->
+    <div class="section">
+      <div class="section-label"><span class="step-badge" id="badge3">3</span> Lesson Topic</div>
+      <input class="topic-input" id="topicInput" type="text" placeholder="e.g. Describing family members personalities…"/>
+      <div class="chips" id="topicChips">
+        <button class="chip" onclick="setTopic('Describing family members personalities')">Family Personalities</button>
+        <button class="chip" onclick="setTopic('Daily routine and time')">Daily Routine</button>
+        <button class="chip" onclick="setTopic('Food and favourite meals')">Food & Meals</button>
+        <button class="chip" onclick="setTopic('My school and subjects')">School</button>
+        <button class="chip" onclick="setTopic('Hobbies and free time activities')">Hobbies</button>
+        <button class="chip" onclick="setTopic('Weather and seasons')">Weather</button>
+        <button class="chip" onclick="setTopic('My home and neighbourhood')">Home</button>
+        <button class="chip" onclick="setTopic('Clothes and shopping')">Shopping</button>
+      </div>
+    </div>
+
+    <!-- Step 4: Settings -->
+    <div class="section">
+      <div class="section-label"><span class="step-badge" id="badge4">4</span> Settings</div>
+      <div class="settings-grid">
+        <div class="setting-item">
+          <label>Year Group</label>
+          <select id="yearGroup" onchange="updateYearHint()">
+            <option value="7">Year 7</option>
+            <option value="8">Year 8</option>
+            <option value="9" selected>Year 9</option>
+            <option value="10">Year 10</option>
+            <option value="11">Year 11</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label>Lesson</label>
+          <select id="lessonNum">
+            <option>Lesson 1</option><option>Lesson 2</option><option>Lesson 1 & 2</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label>Term</label>
+          <select id="termSel">
+            <option>Autumn Term 1</option><option>Autumn Term 2</option>
+            <option>Spring Term 1</option><option>Spring Term 2</option>
+            <option selected>Summer Term 1</option><option>Summer Term 2</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label>Date</label>
+          <input type="date" id="pptDate"/>
+        </div>
+        <div class="setting-item">
+          <label>Vocab Items</label>
+          <input type="number" id="vocabCount" value="10" min="6" max="15"/>
+        </div>
+        <div class="setting-item">
+          <label>Week Number</label>
+          <input type="number" id="weekNum" value="2" min="1" max="15"/>
+        </div>
+      </div>
+      <div id="yearHint" style="font-size:11px;color:var(--muted);margin-top:8px;padding:6px 10px;background:#F9FAFB;border-radius:8px;border-left:3px solid var(--primary)">
+        <strong>Year 9:</strong> 80–90 words · adjectives + reasons + connectives
+      </div>
+    </div>
+
+    <!-- Step 5: Skills -->
+    <div class="section" id="skillsSection">
+      <div class="section-label"><span class="step-badge" id="badge5">5</span> Skills to Include</div>
+      <div class="skills-grid">
+        <div class="skill-toggle on-eden" id="sk-listen" onclick="toggleSkill('listen')">
+          <span class="skill-ico">🎧</span><span class="skill-lbl">Listening ×2</span><div class="skill-check">✓</div>
+        </div>
+        <div class="skill-toggle on-eden" id="sk-speak" onclick="toggleSkill('speak')">
+          <span class="skill-ico">🗣️</span><span class="skill-lbl">Speaking ×2</span><div class="skill-check">✓</div>
+        </div>
+        <div class="skill-toggle on-eden" id="sk-read" onclick="toggleSkill('read')">
+          <span class="skill-ico">📖</span><span class="skill-lbl">Reading ×2</span><div class="skill-check">✓</div>
+        </div>
+        <div class="skill-toggle on-eden" id="sk-write" onclick="toggleSkill('write')">
+          <span class="skill-ico">✍️</span><span class="skill-lbl">Writing ×2</span><div class="skill-check">✓</div>
+        </div>
+        <div class="skill-toggle on-eden" id="sk-grammar" onclick="toggleSkill('grammar')">
+          <span class="skill-ico">📐</span><span class="skill-lbl">Grammar</span><div class="skill-check">✓</div>
+        </div>
+        <div class="skill-toggle on-eden" id="sk-vocab" onclick="toggleSkill('vocab')">
+          <span class="skill-ico">📝</span><span class="skill-lbl">Vocabulary</span><div class="skill-check">✓</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="gen-btn eden" id="genBtn" onclick="generate()">
+      ✨ <span id="genLabel">Generate Lesson PPT</span>
+    </button>
+    <div class="err-msg" id="errMsg"></div>
+
+  </div>
+
+  <!-- PREVIEW PANEL -->
+  <div class="preview-panel" id="previewPanel">
+
+    <!-- Empty state -->
+    <div class="panel-empty" id="emptyState">
+      <div class="empty-icon">📋</div>
+      <div class="empty-title">Ready to generate</div>
+      <div class="empty-sub">Configure your lesson on the left,<br>then click Generate to create your PPT</div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-card" id="progressCard">
+      <div class="progress-title">⚙️ <span id="progressTitle">Generating lesson…</span></div>
+      <div class="progress-bar-wrap"><div class="progress-bar eden" id="progressBar"></div></div>
+      <div class="progress-steps" id="progressSteps"></div>
+    </div>
+
+    <!-- Result -->
+    <div class="result-card" id="resultCard">
+      <div class="result-header">
+        <div class="result-check">✅</div>
+        <div>
+          <div class="result-title" id="resultTitle">Lesson PPT Generated!</div>
+          <div class="result-sub" id="resultSub"></div>
+        </div>
+      </div>
+      <div class="meta-tags" id="metaTags"></div>
+
+      <!-- Download buttons -->
+      <div class="dl-grid">
+        <button class="dl-btn pptx-eden" id="dlPptxBtn" onclick="downloadPptx()">
+          📊 Download PPTX
+        </button>
+        <button class="dl-btn txt-eden" id="dlTxtBtn" onclick="downloadTxt()">
+          📄 Download TXT
+        </button>
+      </div>
+      <div id="dlStatus" style="font-size:11px;color:var(--success);margin-top:6px;display:none;">✅ File downloaded successfully!</div>
+
+      <!-- Content Preview Tabs -->
+      <div class="slide-preview-area" id="slidePreviewArea">
+        <div class="preview-tabs" id="previewTabs"></div>
+        <div id="previewContent"></div>
+      </div>
+
+      <!-- Slide list -->
+      <div class="slide-list">
+        <div class="slide-list-title">📋 Slide Outline</div>
+        <div id="slideListEl"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ── STATE ──────────────────────────────────────────────────────────────
+const SCHOOLS = {
+  eg: {name:'Eden Girls Leadership Academy', short:'Eden Girls', theme:'eden'},
+  eb: {name:'Eden Boys Leadership Academy', short:'Eden Boys', theme:'eden'},
+  st: {name:'Star Academies Trust', short:'Star Academies', theme:'star'},
+};
+const YEAR_PROFILES = {
+  '7':{words:'40–50',level:'simple adjectives + ہے/ہیں only'},
+  '8':{words:'50–60',level:'adjectives + کیونکہ (because)'},
+  '9':{words:'80–90',level:'adjectives + reasons + connectives (اور/لیکن)'},
+  '10':{words:'100–120',level:'complex sentences + contrasts + time phrases'},
+  '11':{words:'150–180',level:'complex + opinion + justification + varied tenses'},
+};
+const LESSON_STEPS = [
+  'Building vocabulary list…','Writing Do Now & objectives…',
+  'Creating pronunciation slides…','Building listening activities…',
+  'Building speaking activities…','Building reading passage & questions…',
+  'Building writing activities & grammar…','Adding exit tickets & homework…',
+  'Packaging content…'
+];
+const REVISION_STEPS = [
+  'Generating topic vocabulary…','Building Brain Dump round…',
+  'Building Vocab Blitz round…','Building Odd One Out round…',
+  'Building Broken Sentences round…','Building Error Correction round…',
+  'Building Translation Sprint round…','Building Last Man Standing…',
+  'Finalising content…'
+];
+
+let curSchool = 'eg', curType = 'lesson', genData = null;
+let skills = {listen:true, speak:true, read:true, write:true, grammar:true, vocab:true};
+
+// ── THEME HELPERS ───────────────────────────────────────────────────────
+function theme() { return SCHOOLS[curSchool].theme; }
+
+function applyTheme(t) {
+  const header = document.getElementById('appHeader');
+  header.className = 'app-header' + (t==='star' ? ' star-theme' : '');
+  document.getElementById('headerTitle').textContent = '📚 Urdu PPT Generator — ' + SCHOOLS[curSchool].short;
+  ['badge1','badge2','badge3','badge4','badge5'].forEach(id => {
+    document.getElementById(id).className = 'step-badge' + (t==='star'?' star':'');
+  });
+  document.getElementById('genBtn').className = 'gen-btn ' + t;
+  document.getElementById('progressBar').className = 'progress-bar ' + t;
+  document.getElementById('dlPptxBtn').className = 'dl-btn pptx-' + t;
+  document.getElementById('dlTxtBtn').className = 'dl-btn txt-' + t;
+  document.querySelectorAll('.chip').forEach(c => {
+    c.className = 'chip' + (t==='star' ? ' star' : '');
+  });
+  document.getElementById('topicInput').className = 'topic-input' + (t==='star' ? ' star' : '');
+  ['listen','speak','read','write','grammar','vocab'].forEach(sk => {
+    const el = document.getElementById('sk-' + sk);
+    if(skills[sk]) el.className = 'skill-toggle on-' + t;
+    else el.className = 'skill-toggle';
+  });
+  setType(curType);
+  updateYearHint();
+}
+
+// ── SCHOOL ──────────────────────────────────────────────────────────────
+function setSchool(s) {
+  curSchool = s;
+  const t = SCHOOLS[s].theme;
+  ['eg','eb','st'].forEach(id => {
+    const b = document.getElementById('sch-' + id);
+    const bt = SCHOOLS[id].theme;
+    b.className = 'school-btn' + (id===s ? ' active-' + bt : '');
+  });
+  applyTheme(t);
+}
+
+// ── TYPE ────────────────────────────────────────────────────────────────
+function setType(tp) {
+  curType = tp;
+  const t = theme();
+  ['lesson','revision'].forEach(id => {
+    document.getElementById('type-' + id).className = 'type-btn' + (id===tp ? ' active-' + t : '');
+  });
+  document.getElementById('skillsSection').style.display = tp==='lesson' ? 'block' : 'none';
+  document.getElementById('genLabel').textContent = tp==='lesson' ? 'Generate Lesson PPT' : 'Generate Revision PPT';
+}
+
+// ── TOPIC ───────────────────────────────────────────────────────────────
+function setTopic(v) { document.getElementById('topicInput').value = v; }
+
+// ── YEAR HINT ───────────────────────────────────────────────────────────
+function updateYearHint() {
+  const yr = document.getElementById('yearGroup').value;
+  const yp = YEAR_PROFILES[yr];
+  const t = theme();
+  const h = document.getElementById('yearHint');
+  h.style.borderLeftColor = t==='star' ? 'var(--star-primary)' : 'var(--primary)';
+  h.innerHTML = '<strong>Year ' + yr + ':</strong> ' + yp.words + ' words · ' + yp.level;
+}
+
+// ── SKILLS ──────────────────────────────────────────────────────────────
+function toggleSkill(sk) {
+  skills[sk] = !skills[sk];
+  const t = theme();
+  const el = document.getElementById('sk-' + sk);
+  el.className = 'skill-toggle' + (skills[sk] ? ' on-' + t : '');
+}
+
+// ── SHOW/HIDE UI ─────────────────────────────────────────────────────────
+function showProgress(step, pct) {
+  const steps = curType==='lesson' ? LESSON_STEPS : REVISION_STEPS;
+  document.getElementById('emptyState').style.display = 'none';
+  document.getElementById('resultCard').style.display = 'none';
+  document.getElementById('progressCard').style.display = 'block';
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressSteps').innerHTML = steps.map((s, i) => {
+    const t = theme();
+    const cls = i < step ? 'done' : i===step ? 'active ' + t : '';
+    return '<div class="progress-step ' + cls + '"><div class="step-dot"></div>' + s + '</div>';
+  }).join('');
+}
+
+function showError(msg) {
+  const e = document.getElementById('errMsg');
+  e.textContent = msg; e.style.display = 'block';
+  document.getElementById('genBtn').disabled = false;
+}
+
+// ── PROMPT BUILDERS ──────────────────────────────────────────────────────
+function buildLessonPrompt(topic, sch, yr, term, les, wk, date, voc, yp) {
+  return `You are an expert Urdu teacher at ${sch.name}.
+School: ${sch.name} | Date: ${date} | ${term} | Week ${wk} | ${les} | Year ${yr} | Topic: "${topic}"
+Reading passage: ${yp.words} words · ${yp.level}
+Vocabulary count: ${voc} items
+
+Return ONLY valid JSON (no markdown fences, no preamble):
+{
+  "topic": "English topic name",
+  "topic_urdu": "اردو میں موضوع",
+  "do_now_urdu": "سوال اردو میں",
+  "do_now_english": "Question in English",
+  "objectives": ["obj1", "obj2", "obj3"],
+  "vocabulary": [{"english":"kind","urdu":"مہربان","number":1}, ... (${voc} items)],
+  "listening1": {
+    "instruction_urdu": "...",
+    "instruction_english": "Listen and write the missing word",
+    "sentences": ["sentence with ____", "...", "...", "...", "..."],
+    "word_bank": "w1|w2|w3|w4|w5",
+    "answers": "1=word 2=word 3=word 4=word 5=word"
+  },
+  "listening2": {
+    "statements": [
+      {"text":"English statement","answer":"True"},
+      {"text":"...","answer":"False"},
+      {"text":"...","answer":"True"},
+      {"text":"...","answer":"False"},
+      {"text":"...","answer":"True"}
+    ]
+  },
+  "speaking1": {"frame_urdu":"sentence frame with ___","example_urdu":"example sentence","hints":"w1|w2|w3|w4"},
+  "speaking2": {"instruction":"pair work task","rules":["rule1","rule2","bonus rule"]},
+  "grammar": {"rule":"grammar explanation","examples":["urdu1","urdu2","urdu3"],"word_bank":"w1|w2|w3"},
+  "reading": {
+    "author": "Urdu author name",
+    "passage_urdu": "passage of ${yp.words} words in Urdu",
+    "questions": [{"q":"Q1?"},{"q":"Q2?"},{"q":"Q3?"},{"q":"Q4?"},{"q":"Q5?"}],
+    "answers": ["a1","a2","a3","a4","a5"]
+  },
+  "reading2": {
+    "word_bank": "w1|w2|w3|w4|w5",
+    "sentences": ["urdu with ____","...","...","..."],
+    "answers": "1=w 2=w 3=w 4=w"
+  },
+  "writing1": {"frames":["frame1","frame2","frame3"],"challenge":"challenge task"},
+  "writing2": {"level1_urdu":"2 sentences","level2_urdu":"3-4 sentences","level3_urdu":"5+ sentences"},
+  "exit_speaking": "exit speaking task in Urdu",
+  "exit_writing": "exit writing task in Urdu"
+}`;
+}
+
+function buildRevisionPrompt(topic, sch, yr, term, les, wk, date, yp) {
+  return `You are an expert Urdu teacher at ${sch.name}.
+School: ${sch.name} | Date: ${date} | ${term} | Week ${wk} | Year ${yr} | Topic: "${topic}"
+
+Return ONLY valid JSON (no markdown fences):
+{
+  "topic":"...","topic_urdu":"...",
+  "vocab_blitz":{
+    "q1_5":[{"english":"...","urdu":"..."},...(5 items)],
+    "q6_10":[{"english":"...","urdu":"..."},...(5 items)]
+  },
+  "odd_one_out":[
+    {"words":"w1|w2|w3|w4","odd":"w","reason":"why"},
+    {"words":"...","odd":"...","reason":"..."},
+    {"words":"...","odd":"...","reason":"..."},
+    {"words":"...","odd":"...","reason":"..."}
+  ],
+  "broken_sentences":[
+    {"scrambled":"w|w|w|w","correct_urdu":"...","english":"..."},
+    {"scrambled":"...","correct_urdu":"...","english":"..."},
+    {"scrambled":"...","correct_urdu":"...","english":"..."},
+    {"scrambled":"...","correct_urdu":"...","english":"..."}
+  ],
+  "error_correction":[
+    {"wrong_urdu":"...","correct_urdu":"...","explanation":"..."},
+    {"wrong_urdu":"...","correct_urdu":"...","explanation":"..."},
+    {"wrong_urdu":"...","correct_urdu":"...","explanation":"..."},
+    {"wrong_urdu":"...","correct_urdu":"...","explanation":"..."},
+    {"wrong_urdu":"...","correct_urdu":"...","explanation":"..."}
+  ],
+  "translation_sprint":[{"english":"s1"},{"english":"s2"},{"english":"s3"},{"english":"s4"},{"english":"s5"}],
+  "translation_answers":["u1","u2","u3","u4","u5"],
+  "last_man_standing":{"question_types":["type1","type2","type3","type4"]},
+  "writing_challenge":{"must_include":["i1","i2","i3","i4","i5"],"challenge":"...","super_challenge":"..."}
+}`;
+}
+
+// ── GENERATE ─────────────────────────────────────────────────────────────
+async function generate() {
+  const topic = document.getElementById('topicInput').value.trim();
+  if (!topic) { showError('Please enter a lesson topic first.'); return; }
+
+  const sch = SCHOOLS[curSchool];
+  const yr = document.getElementById('yearGroup').value;
+  const les = document.getElementById('lessonNum').value;
+  const term = document.getElementById('termSel').value;
+  const voc = document.getElementById('vocabCount').value;
+  const wk = document.getElementById('weekNum').value;
+  const dv = document.getElementById('pptDate').value;
+  const pptDate = dv
+    ? new Date(dv + 'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})
+    : new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const yp = YEAR_PROFILES[yr];
+
+  document.getElementById('errMsg').style.display = 'none';
+  document.getElementById('genBtn').disabled = true;
+  showProgress(0, 5);
+
+  let step = 0;
+  const stepCount = curType === 'lesson' ? LESSON_STEPS.length : REVISION_STEPS.length;
+  const iv = setInterval(() => {
+    step = Math.min(step + 1, stepCount - 2);
+    showProgress(step, Math.min(15 + step * 9, 80));
+  }, 1500);
+
+  const prompt = curType === 'lesson'
+    ? buildLessonPrompt(topic, sch, yr, term, les, wk, pptDate, voc, yp)
+    : buildRevisionPrompt(topic, sch, yr, term, les, wk, pptDate, yp);
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 4000,
+        messages: [{role: 'user', content: prompt}]
+      })
+    });
+    clearInterval(iv);
+    if (!res.ok) throw new Error('API error ' + res.status + '. Check your API key or try again.');
+    const data = await res.json();
+    const raw = data.content[0].text;
+    showProgress(stepCount - 1, 95);
+    let content;
+    try {
+      content = JSON.parse(raw.replace(/```json|```/g, '').trim());
+    } catch(e) {
+      throw new Error('Could not parse AI response. Please try again.');
+    }
+    genData = {content, meta: {school:sch.name, short:sch.short, theme:theme(), type:curType, topic, yr, term, les, wk, pptDate, yp, voc}};
+    showProgress(stepCount - 1, 100);
+    setTimeout(() => {
+      document.getElementById('progressCard').style.display = 'none';
+      document.getElementById('genBtn').disabled = false;
+      showResult();
+    }, 600);
+  } catch(err) {
+    clearInterval(iv);
+    document.getElementById('progressCard').style.display = 'none';
+    document.getElementById('genBtn').disabled = false;
+    showError(err.message);
+  }
+}
+
+// ── RESULT DISPLAY ───────────────────────────────────────────────────────
+function showResult() {
+  document.getElementById('resultCard').style.display = 'block';
+  document.getElementById('dlStatus').style.display = 'none';
+  const {content: c, meta: m} = genData;
+  const t = m.theme;
+  document.getElementById('resultTitle').textContent = (m.type==='lesson' ? 'Lesson' : 'Revision') + ' PPT Generated!';
+  document.getElementById('resultSub').textContent = m.school + ' · Year ' + m.yr + ' · "' + m.topic + '"';
+
+  const tags = [
+    {i:'🏫', l:m.short}, {i:'📅', l:m.pptDate}, {i:'👥', l:'Year '+m.yr},
+    {i:'📆', l:m.term}, {i:m.type==='lesson'?'📋':'🔄', l:m.type==='lesson'?m.les:'Revision'},
+    {i:'#️⃣', l:'Week '+m.wk}
+  ];
+  document.getElementById('metaTags').innerHTML = tags.map(tg =>
+    '<span class="meta-tag ' + t + '">' + tg.i + ' ' + tg.l + '</span>'
+  ).join('');
+
+  buildPreviewTabs(c, m);
+  buildSlideList(c, m);
+}
+
+function buildPreviewTabs(c, m) {
+  const t = m.theme;
+  const tabsEl = document.getElementById('previewTabs');
+  const contentEl = document.getElementById('previewContent');
+
+  const tabs = m.type === 'lesson'
+    ? [{id:'vocab', label:'📝 Vocabulary'}, {id:'listening', label:'🎧 Listening'}, {id:'reading', label:'📖 Reading'}, {id:'writing', label:'✍️ Writing'}]
+    : [{id:'vocab', label:'📝 Vocab Blitz'}, {id:'broken', label:'🧩 Broken Sent.'}, {id:'errors', label:'🔧 Error Corr.'}, {id:'trans', label:'🏃 Translation'}];
+
+  tabsEl.innerHTML = tabs.map((tab, i) =>
+    '<div class="preview-tab' + (i===0?' active-'+t:'') + '" onclick="switchTab(this,\'' + tab.id + '\')">' + tab.label + '</div>'
+  ).join('');
+
+  contentEl.innerHTML = tabs.map((tab, i) =>
+    '<div class="content-panel' + (i===0?' active':'') + '" id="panel-' + tab.id + '">' +
+    buildPanelContent(tab.id, c, m) + '</div>'
+  ).join('');
+}
+
+function switchTab(el, id) {
+  const t = theme();
+  document.querySelectorAll('.preview-tab').forEach(tab => tab.className = 'preview-tab');
+  el.className = 'preview-tab active-' + t;
+  document.querySelectorAll('.content-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+}
+
+function buildPanelContent(id, c, m) {
+  const t = m.theme;
+  if (id === 'vocab' && m.type === 'lesson') {
+    const vocab = c.vocabulary || [];
+    return '<table class="vocab-table' + (t==='star'?' star':'') + '"><thead><tr><th>#</th><th>English</th><th>اردو</th></tr></thead><tbody>' +
+      vocab.map(v => '<tr><td>' + v.number + '</td><td>' + v.english + '</td><td class="urdu-cell">' + v.urdu + '</td></tr>').join('') +
+      '</tbody></table>';
+  }
+  if (id === 'vocab' && m.type === 'revision') {
+    const all = [...(c.vocab_blitz?.q1_5||[]), ...(c.vocab_blitz?.q6_10||[])];
+    return '<table class="vocab-table' + (t==='star'?' star':'') + '"><thead><tr><th>#</th><th>English</th><th>اردو</th></tr></thead><tbody>' +
+      all.map((v, i) => '<tr><td>' + (i+1) + '</td><td>' + v.english + '</td><td class="urdu-cell">' + v.urdu + '</td></tr>').join('') +
+      '</tbody></table>';
+  }
+  if (id === 'listening') {
+    const l1 = c.listening1 || {}, l2 = c.listening2 || {};
+    return '<div class="content-block"><div class="content-block-title">Listening 1 — Fill the gap</div>' +
+      '<p style="margin-bottom:8px;font-size:12px;color:var(--muted)">Word bank: ' + (l1.word_bank||'') + '</p>' +
+      (l1.sentences||[]).map((s,i) => '<span class="urdu-line">' + (i+1) + '. ' + s + '</span>').join('') +
+      '<p style="font-size:11px;color:var(--muted);margin-top:8px">Answers: ' + (l1.answers||'') + '</p>' +
+      '</div><div class="content-block"><div class="content-block-title">Listening 2 — True / False</div>' +
+      (l2.statements||[]).map((s,i) =>
+        '<div class="qa-item"><div class="qa-q">' + (i+1) + '. ' + s.text + '</div><div style="font-size:12px;font-weight:700;color:' + (s.answer==='True'?'var(--success)':'var(--danger)') + '">' + s.answer + '</div></div>'
+      ).join('') + '</div>';
+  }
+  if (id === 'reading') {
+    const r = c.reading || {};
+    return '<div class="content-block"><div class="content-block-title">Reading Passage — ' + (r.author||'') + '</div>' +
+      '<span class="urdu-line">' + (r.passage_urdu||'') + '</span></div>' +
+      '<div class="content-block"><div class="content-block-title">Questions & Answers</div>' +
+      (r.questions||[]).map((q, i) =>
+        '<div class="qa-item"><div class="qa-q">Q' + (i+1) + ': ' + q.q + '</div><span class="qa-a">' + (r.answers||[])[i] + '</span></div>'
+      ).join('') + '</div>';
+  }
+  if (id === 'writing') {
+    const w1 = c.writing1 || {}, w2 = c.writing2 || {};
+    return '<div class="content-block"><div class="content-block-title">Writing 1 — Sentence Frames</div>' +
+      (w1.frames||[]).map((f, i) => '<span class="urdu-line">' + (i+1) + '. ' + f + '</span>').join('') +
+      '</div><div class="content-block"><div class="content-block-title">Writing 2 — Differentiated</div>' +
+      '<div class="qa-item"><div class="qa-q">Level 1 (2 sentences)</div><span class="qa-a">' + (w2.level1_urdu||'') + '</span></div>' +
+      '<div class="qa-item"><div class="qa-q">Level 2 (3-4 sentences)</div><span class="qa-a">' + (w2.level2_urdu||'') + '</span></div>' +
+      '<div class="qa-item"><div class="qa-q">Level 3 (5+ sentences)</div><span class="qa-a">' + (w2.level3_urdu||'') + '</span></div>' +
+      '</div>';
+  }
+  if (id === 'broken') {
+    return '<div class="content-block"><div class="content-block-title">Broken Sentences</div>' +
+      (c.broken_sentences||[]).map((b, i) =>
+        '<div class="qa-item"><div class="qa-q">' + (i+1) + '. Scrambled: ' + b.scrambled + '</div>' +
+        '<span class="qa-a">' + b.correct_urdu + '</span>' +
+        '<div style="font-size:11px;color:var(--muted)">' + b.english + '</div></div>'
+      ).join('') + '</div>';
+  }
+  if (id === 'errors') {
+    return '<div class="content-block"><div class="content-block-title">Error Correction</div>' +
+      (c.error_correction||[]).map((e, i) =>
+        '<div class="qa-item"><div class="qa-q">' + (i+1) + '. ❌ <span class="urdu" style="font-size:14px">' + e.wrong_urdu + '</span></div>' +
+        '<div>✅ <span class="urdu" style="font-size:14px">' + e.correct_urdu + '</span></div>' +
+        '<div style="font-size:11px;color:var(--muted);margin-top:2px">' + e.explanation + '</div></div>'
+      ).join('') + '</div>';
+  }
+  if (id === 'trans') {
+    return '<div class="content-block"><div class="content-block-title">Translation Sprint</div>' +
+      (c.translation_sprint||[]).map((s, i) =>
+        '<div class="qa-item"><div class="qa-q">' + (i+1) + '. ' + s.english + '</div>' +
+        '<span class="qa-a">' + (c.translation_answers||[])[i] + '</span></div>'
+      ).join('') + '</div>';
+  }
+  return '<div class="content-block"><p>Content preview not available for this section.</p></div>';
+}
+
+function buildSlideList(c, m) {
+  const slides = m.type === 'lesson' ? getLessonSlides(c, m) : getRevisionSlides(m);
+  const skBadge = {L:'badge-L',S:'badge-S',R:'badge-R',W:'badge-W',G:'badge-G',C:'badge-C',V:'badge-V'};
+  const skLabel = {L:'Listen',S:'Speak',R:'Read',W:'Write',G:'Grammar',C:'Core',V:'Round'};
+  document.getElementById('slideListEl').innerHTML = slides.map(s =>
+    '<div class="slide-item">' +
+    '<span class="slide-num' + (m.theme==='star'?' star':'') + '">' + s.n + '</span>' +
+    '<span class="slide-badge ' + skBadge[s.sk] + '">' + skLabel[s.sk] + '</span>' +
+    '<span class="slide-text">' + s.title + '</span>' +
+    (s.isNew ? '<span class="new-tag">NEW</span>' : '') +
+    '</div>'
+  ).join('');
+}
+
+function getLessonSlides(c, m) {
+  const vc = (c.vocabulary||[]).length;
+  return [
+    {n:1,sk:'C',title:'Title — '+m.short+' · '+m.term+' · Week '+m.wk+' · '+m.pptDate},
+    {n:2,sk:'C',title:'Do Now: '+(c.do_now_english||'').slice(0,55)},
+    {n:3,sk:'C',title:'Surah Fatiha'},{n:4,sk:'C',title:'Homework — LanguageNut'},
+    {n:5,sk:'C',title:'Learning Objectives ('+c.topic+')'},
+    {n:6,sk:'C',title:'Key Vocabulary — I do ('+vc+' words)'},
+    {n:7,sk:'C',title:'I Say You Say — We do'},
+    {n:8,sk:'C',title:'Sentence Builder — I do'},
+    {n:9,sk:'C',title:'Choral Repetition — We do'},
+    {n:10,sk:'C',title:'Translation Activity — We do'},
+    {n:11,sk:'C',title:'Memory Sentences'},
+    {n:12,sk:'C',title:'Superstar Checking — We do'},
+    {n:13,sk:'C',title:'Independent Practice — You do'},
+    {n:14,sk:'C',title:'Mind Reader — We do'},
+    {n:15,sk:'C',title:'Exit Ticket'},
+    {n:16,sk:'L',title:'Listening 1: Fill the Gap — We do',isNew:true},
+    {n:17,sk:'L',title:'Listening 2: True or False? — You do',isNew:true},
+    {n:18,sk:'S',title:'Speaking 1: Pair Work — We do',isNew:true},
+    {n:19,sk:'S',title:'Speaking 2: Hot Seat / Role Play — You do',isNew:true},
+    {n:20,sk:'G',title:'Grammar: Substitution Table — We do',isNew:true},
+    {n:21,sk:'R',title:'Reading 1: Match & Answer — I do',isNew:true},
+    {n:22,sk:'R',title:'Reading 2: Fill the Gap — You do',isNew:true},
+    {n:23,sk:'W',title:'Writing 1: Copy & Complete scaffold — You do',isNew:true},
+    {n:24,sk:'W',title:'Writing 2: 3-level paragraph — You do',isNew:true},
+    {n:25,sk:'C',title:'Exit Ticket'},{n:26,sk:'C',title:'Dua for End of Lesson'},
+    {n:'+',sk:'R',title:'Reading Passage: '+m.yp.words+' words (Year '+m.yr+') + 5 Qs',isNew:true},
+  ];
+}
+
+function getRevisionSlides(m) {
+  return [
+    {n:1,sk:'C',title:'Title — Revision · '+m.short+' · Year '+m.yr+' · '+m.pptDate},
+    {n:2,sk:'C',title:'Surah Fatiha'},{n:3,sk:'C',title:'Revision Objectives'},
+    {n:4,sk:'V',title:'Round 1 — Brain Dump divider'},
+    {n:5,sk:'V',title:'Brain Dump: 3 mins from memory'},
+    {n:6,sk:'V',title:'Round 2 — Vocab Blitz divider'},
+    {n:7,sk:'V',title:'Vocab Blitz Q1–5'},{n:8,sk:'V',title:'Vocab Blitz Q6–10'},
+    {n:9,sk:'V',title:'Vocab Blitz answers'},
+    {n:10,sk:'V',title:'Round 3 — Odd One Out divider'},
+    {n:11,sk:'V',title:'Odd One Out Sets A & B'},{n:12,sk:'V',title:'Odd One Out Sets C & D'},
+    {n:13,sk:'V',title:'Odd One Out answers'},
+    {n:14,sk:'V',title:'Round 4 — Broken Sentences divider'},
+    {n:15,sk:'V',title:'Broken Sentences activity'},{n:16,sk:'V',title:'Broken Sentences answers'},
+    {n:17,sk:'V',title:'Round 5 — Error Correction divider'},
+    {n:18,sk:'V',title:'Error Correction: 5 sentences'},{n:19,sk:'V',title:'Error Correction answers'},
+    {n:20,sk:'V',title:'Round 6 — Translation Sprint divider'},
+    {n:21,sk:'V',title:'Translation Sprint (5 mins)'},{n:22,sk:'V',title:'Translation Sprint answers'},
+    {n:23,sk:'V',title:'Round 7 — Last Man Standing divider'},
+    {n:24,sk:'V',title:'Last Man Standing game rules'},
+    {n:25,sk:'V',title:'Round 8 — Writing Challenge divider'},
+    {n:26,sk:'V',title:'Timed Writing Challenge (8 mins)'},
+    {n:27,sk:'V',title:'Self Assessment Grid — traffic light'},
+    {n:28,sk:'C',title:'Dua for End of Lesson'},
+  ];
+}
+
+// ── PPTX GENERATION ───────────────────────────────────────────────────────
+async function downloadPptx() {
+  if (!genData) return;
+  const btn = document.getElementById('dlPptxBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Building PPTX…';
+  try {
+    const {content: c, meta: m} = genData;
+    const pres = new PptxGenJS();
+    pres.layout = 'LAYOUT_16x9';
+    pres.author = m.school;
+    pres.title = 'Urdu ' + (m.type==='lesson'?'Lesson':'Revision') + ' — ' + c.topic + ' — Year ' + m.yr;
+
+    const isEden = m.theme === 'eden';
+    const PRIMARY = isEden ? '6B21A8' : 'BE185D';
+    const PRIMARY_DARK = isEden ? '4C1D95' : '831843';
+    const ACCENT = isEden ? '0D9488' : '0891B2';
+    const WHITE = 'FFFFFF';
+    const LIGHT_BG = isEden ? 'F3E8FF' : 'FCE7F3';
+    const TEXT_DARK = '1F2937';
+    const TEXT_MID = '6B7280';
+    const URDU_FONT = 'Times New Roman';
+
+    // Helper to add a slide with colored header bar
+    function addSlideWithHeader(title, subtitle, bgColor) {
+      const slide = pres.addSlide();
+      slide.background = {color: bgColor || 'FFFFFF'};
+      // Header bar
+      slide.addShape(pres.shapes.RECTANGLE, {x:0, y:0, w:10, h:1.1, fill:{color:PRIMARY}, line:{color:PRIMARY}});
+      slide.addText(title, {x:0.3, y:0.1, w:9, h:0.55, fontSize:20, bold:true, color:WHITE, fontFace:'Calibri', margin:0, valign:'middle'});
+      if (subtitle) {
+        slide.addText(subtitle, {x:0.3, y:0.65, w:9, h:0.35, fontSize:13, color:'D8B4FE', fontFace:'Calibri', margin:0, valign:'middle'});
+      }
+      return slide;
+    }
+
+    if (m.type === 'lesson') {
+      // ── SLIDE 1: Title ──
+      {
+        const slide = pres.addSlide();
+        slide.background = {color: PRIMARY_DARK};
+        slide.addShape(pres.shapes.RECTANGLE, {x:0, y:0, w:0.4, h:5.625, fill:{color:ACCENT}, line:{color:ACCENT}});
+        slide.addText(m.short, {x:0.7, y:0.8, w:9, h:0.5, fontSize:14, bold:true, color:'C4B5FD', fontFace:'Calibri'});
+        slide.addText('Urdu Language', {x:0.7, y:1.3, w:9, h:0.5, fontSize:14, color:'A78BFA', fontFace:'Calibri'});
+        slide.addText(c.topic || m.topic, {x:0.7, y:2.1, w:8.5, h:1.1, fontSize:36, bold:true, color:WHITE, fontFace:'Calibri'});
+        slide.addText(c.topic_urdu || '', {x:0.7, y:3.2, w:8.5, h:0.7, fontSize:24, color:'D8B4FE', fontFace:URDU_FONT, rtlMode:true, align:'right'});
+        slide.addText(m.term + ' · ' + m.les + ' · Week ' + m.wk + ' · Year ' + m.yr, {x:0.7, y:4.2, w:8.5, h:0.4, fontSize:13, color:'A78BFA', fontFace:'Calibri'});
+        slide.addText(m.pptDate, {x:0.7, y:4.6, w:8.5, h:0.35, fontSize:12, color:'7C3AED', fontFace:'Calibri'});
+      }
+
+      // ── SLIDE 2: Do Now ──
+      {
+        const slide = addSlideWithHeader('Do Now Activity', m.pptDate + ' · ' + m.term + ' · ' + m.les + ' · Week ' + m.wk);
+        slide.addShape(pres.shapes.RECTANGLE, {x:0.4, y:1.4, w:9.2, h:2.8, fill:{color:LIGHT_BG}, line:{color:'C4B5FD', pt:1}});
+        slide.addText('سوال / Question', {x:0.6, y:1.5, w:8.8, h:0.4, fontSize:13, bold:true, color:PRIMARY, fontFace:'Calibri'});
+        slide.addText(c.do_now_urdu || '', {x:0.6, y:1.95, w:8.8, h:0.8, fontSize:20, color:TEXT_DARK, fontFace:URDU_FONT, rtlMode:true, align:'right'});
+        slide.addText(c.do_now_english || '', {x:0.6, y:2.8, w:8.8, h:0.6, fontSize:15, color:TEXT_MID, fontFace:'Calibri', italic:true});
+        slide.addText('⏱ 5 minutes', {x:0.4, y:4.5, w:4, h:0.5, fontSize:16, bold:true, color:ACCENT, fontFace:'Calibri'});
+      }
+
+      // ── SLIDE 3: Surah Fatiha ──
+      {
+        const slide = pres.addSlide();
+        slide.background = {color: PRIMARY_DARK};
+        slide.addText('سورۃ الفاتحہ', {x:0.5, y:1.5, w:9, h:1, fontSize:40, bold:true, color:WHITE, fontFace:URDU_FONT, rtlMode:true, align:'center'});
+        slide.addText('SURAH FATIHA', {x:0.5, y:2.6, w:9, h:0.6, fontSize:22, color:'C4B5FD', fontFace:'Calibri', align:'center'});
+        slide.addText('Please recite together', {x:0.5, y:3.4, w:9, h:0.4, fontSize:14, color:'A78BFA', fontFace:'Calibri', italic:true, align:'center'});
+      }
+
+      // ── SLIDE 4: Homework ──
+      {
+        const slide = addSlideWithHeader('Homework', 'Due: Next Thursday');
+        slide.addText('LanguageNut', {x:2.5, y:1.8, w:5, h:0.7, fontSize:28, bold:true, color:PRIMARY, fontFace:'Calibri', align:'center'});
+        slide.addText('Complete the assigned activities on LanguageNut', {x:1, y:2.6, w:8, h:0.5, fontSize:16, color:TEXT_MID, fontFace:'Calibri', align:'center'});
+        slide.addText('Due Date: Next Thursday', {x:1, y:3.5, w:8, h:0.5, fontSize:18, bold:true, color:ACCENT, fontFace:'Calibri', align:'center'});
+      }
+
+      // ── SLIDE 5: Objectives ──
+      {
+        const slide = addSlideWithHeader('Learning Objectives — ' + c.topic, 'By the end of the lesson, you will be able to…');
+        const objs = c.objectives || [];
+        objs.forEach((obj, i) => {
+          slide.addShape(pres.shapes.OVAL, {x:0.4, y:1.4+i*0.8, w:0.3, h:0.3, fill:{color:ACCENT}, line:{color:ACCENT}});
+          slide.addText(obj, {x:0.85, y:1.35+i*0.8, w:8.8, h:0.4, fontSize:14, color:TEXT_DARK, fontFace:'Calibri', valign:'middle'});
+        });
+      }
+
+      // ── SLIDE 6: Vocabulary ──
+      {
+        const slide = addSlideWithHeader('Key Vocabulary — I Do', 'Read each word aloud in Urdu');
+        const vocab = c.vocabulary || [];
+        const cols = Math.ceil(vocab.length / 6);
+        const perCol = Math.ceil(vocab.length / cols);
+        vocab.forEach((v, i) => {
+          const col = Math.floor(i / perCol);
+          const row = i % perCol;
+          const xBase = 0.3 + col * 4.8;
+          slide.addShape(pres.shapes.RECTANGLE, {x:xBase, y:1.3+row*0.62, w:4.5, h:0.55, fill:{color:i%2===0?LIGHT_BG:'FFFFFF'}, line:{color:'E5E7EB'}});
+          slide.addText((v.number || (i+1)) + '. ' + (v.english||''), {x:xBase+0.1, y:1.33+row*0.62, w:2.2, h:0.48, fontSize:12, color:TEXT_DARK, fontFace:'Calibri', valign:'middle'});
+          slide.addText(v.urdu||'', {x:xBase+2.1, y:1.33+row*0.62, w:2.3, h:0.48, fontSize:14, bold:true, color:PRIMARY, fontFace:URDU_FONT, rtlMode:true, align:'right', valign:'middle'});
+        });
+      }
+
+      // ── SLIDE 7: I Say You Say ──
+      {
+        const slide = addSlideWithHeader('I Say, You Say — We Do', 'Repeat each word after the teacher');
+        const vocab = (c.vocabulary || []).slice(0, 8);
+        vocab.forEach((v, i) => {
+          slide.addText('👄 ' + (v.english||'') + ' — ' + (v.urdu||''), {x:0.5, y:1.3+i*0.5, w:9, h:0.44, fontSize:14, color:TEXT_DARK, fontFace:'Calibri'});
+        });
+      }
+
+      // ── SLIDE 8–14: Core slides ──
+      const coreSlides = [
+        ['Sentence Builder — I Do', 'Build sentences using the vocabulary frame'],
+        ['Choral Repetition — We Do', 'Repeat the sentences together as a class'],
+        ['Translation Activity — We Do', 'Translate the sentences with your partner'],
+        ['Memory Sentences', 'Write from memory — cover the word bank'],
+        ['Superstar Checking — We Do', 'Peer mark and correct your sentences'],
+        ['Independent Practice — You Do', 'Write your own sentences independently'],
+        ['Mind Reader — We Do', 'Guess the word your partner is thinking of'],
+      ];
+      coreSlides.forEach(([title, sub]) => {
+        addSlideWithHeader(title, sub);
+      });
+
+      // ── SLIDE 15: Exit Ticket ──
+      {
+        const slide = addSlideWithHeader('Exit Ticket', 'Complete before you leave');
+        slide.addShape(pres.shapes.RECTANGLE, {x:0.4, y:1.3, w:9.2, h:2, fill:{color:LIGHT_BG}, line:{color:'C4B5FD', pt:1}});
+        slide.addText(c.exit_speaking || 'بولیں / Speak:', {x:0.6, y:1.4, w:8.8, h:0.5, fontSize:16, color:TEXT_DARK, fontFace:'Calibri'});
+        slide.addText(c.exit_writing || 'لکھیں / Write:', {x:0.6, y:2.0, w:8.8, h:0.5, fontSize:16, color:TEXT_DARK, fontFace:'Calibri'});
+      }
+
+      // ── SLIDE 16: Listening 1 ──
+      {
+        const slide = addSlideWithHeader('🎧 Listening 1 — Fill the Gap', 'Listen and write the missing Urdu word');
+        const l1 = c.listening1 || {};
+        const sents = l1.sentences || [];
+        sents.slice(0,5).forEach((s, i) => {
+          slide.addText((i+1) + '. ' + s, {x:0.5, y:1.3+i*0.7, w:9, h:0.6, fontSize:15, color:TEXT_DARK, fontFace:URDU_FONT, rtlMode:true, align:'right', valign:'middle'});
+        });
+        slide.addText('Word Bank: ' + (l1.word_bank||''), {x:0.5, y:4.8, w:9, h:0.4, fontSize:12, color:TEXT_MID, fontFace:URDU_FONT, italic:true});
+      }
+
+      // ── SLIDE 17: Listening 2 ──
+      {
+        const slide = addSlideWithHeader('🎧 Listening 2 — True or False?', 'Listen to the statement and decide: صحیح یا غلط؟');
+        const l2 = c.listening2 || {};
+        (l2.statements||[]).forEach((s, i) => {
+          slide.addText((i+1) + '. ' + s.text, {x:0.5, y:1.3+i*0.68, w:8.2, h:0.58, fontSize:13, color:TEXT_DARK, fontFace:'Calibri', valign:'middle'});
+        });
+      }
+
+      // ── SLIDE 18: Speaking 1 ──
+      {
+        const slide = addSlideWithHeader('🗣️ Speaking 1 — Pair Work', 'Use the sentence frame with your partner');
+        const sp1 = c.speaking1 || {};
+        slide.addShape(pres.shapes.RECTANGLE, {x:0.4, y:1.3, w:9.2, h:1.3, fill:{color:LIGHT_BG}, line:{color:'C4B5FD', pt:1}});
+        slide.addText('Frame:', {x:0.6, y:1.35, w:2, h:0.4, fontSize:12, bold:true, color:PRIMARY, fontFace:'Calibri'});
+        slide.addText(sp1.frame_urdu||'', {x:0.6, y:1.7, w:8.8, h:0.7, fontSize:18, color:TEXT_DARK, fontFace:URDU_FONT, rtlMode:true, align:'right'});
+        slide.addText('Example: ' + (sp1.example_urdu||''), {x:0.5, y:2.8, w:9, h:0.5, fontSize:14, color:ACCENT, fontFace:URDU_FONT, rtlMode:true, align:'right', italic:true});
+        slide.addText('Hints: ' + (sp1.hints||'').replace(/\|/g, ' · '), {x:0.5, y:3.5, w:9, h:0.4, fontSize:13, color:TEXT_MID, fontFace:URDU_FONT});
+      }
+
+      // ── SLIDE 19: Speaking 2 ──
+      {
+        const slide = addSlideWithHeader('🗣️ Speaking 2 — Hot Seat / Role Play', 'You do — independently');
+        const sp2 = c.speaking2 || {};
+        slide.addText(sp2.instruction||'', {x:0.5, y:1.3, w:9, h:0.6, fontSize:15, color:TEXT_DARK, fontFace:'Calibri'});
+        (sp2.rules||[]).forEach((r, i) => {
+          slide.addText((i===sp2.rules.length-1?'⭐ BONUS: ':'📌 ') + r, {x:0.5, y:2.1+i*0.6, w:9, h:0.5, fontSize:13, color:i===sp2.rules.length-1?ACCENT:TEXT_DARK, fontFace:'Calibri'});
+        });
+      }
+
+      // ── SLIDE 20: Grammar ──
+      {
+        const slide = addSlideWithHeader('📐 Grammar — Substitution Table', 'Colour-coded sentence building');
+        const gr = c.grammar || {};
+        slide.addText(gr.rule||'', {x:0.5, y:1.3, w:9, h:0.5, fontSize:14, color:TEXT_DARK, fontFace:'Calibri'});
+        (gr.examples||[]).forEach((ex, i) => {
+          slide.addShape(pres.shapes.RECTANGLE, {x:0.4, y:2.0+i*0.75, w:9.2, h:0.65, fill:{color:i%2===0?LIGHT_BG:'FFFFFF'}, line:{color:'E5E7EB'}});
+          slide.addText(ex, {x:0.6, y:2.05+i*0.75, w:8.8, h:0.55, fontSize:16, color:PRIMARY, fontFace:URDU_FONT, rtlMode:true, align:'right', valign:'middle'});
+        });
+        slide.addText('Word Bank: ' + (gr.word_bank||'').replace(/\|/g,' · '), {x:0.5, y:4.8, w:9, h:0.4, fontSize:12, color:TEXT_MID, fontFace:URDU_FONT});
+      }
+
+      // ── SLIDE 21: Reading 1 ──
+      {
+        const slide = addSlideWithHeader('📖 Reading 1 — Match It!', 'Read the passage and answer the questions');
+        const rd = c.reading || {};
+        slide.addText(rd.passage_urdu||'', {x:0.5, y:1.3, w:9, h:2.5, fontSize:14, color:TEXT_DARK, fontFace:URDU_FONT, rtlMode:true, align:'right', valign:'top'});
+        slide.addText('By: ' + (rd.author||''), {x:0.5, y:3.9, w:9, h:0.35, fontSize:11, color:TEXT_MID, fontFace:'Calibri', italic:true});
+      }
+
+      // ── SLIDE 22: Reading 2 ──
+      {
+        const slide = addSlideWithHeader('📖 Reading 2 — Fill the Gap', 'Choose the correct word from the word bank');
+        const rd2 = c.reading2 || {};
+        (rd2.sentences||[]).forEach((s, i) => {
+          slide.addText((i+1) + '. ' + s, {x:0.5, y:1.3+i*0.75, w:9, h:0.65, fontSize:15, color:TEXT_DARK, fontFace:URDU_FONT, rtlMode:true, align:'right', valign:'middle'});
+        });
+        slide.addText('Word Bank: ' + (rd2.word_bank||'').replace(/\|/g,' · '), {x:0.5, y:4.7, w:9, h:0.45, fontSize:12, color:TEXT_MID, fontFace:URDU_FONT, italic:true});
+      }
+
+      // ── SLIDE 23: Writing 1 ──
+      {
+        const slide = addSlideWithHeader('✍️ Writing 1 — Copy & Complete', 'Use the frames to write your own sentences');
+        const w1 = c.writing1 || {};
+        (w1.frames||[]).forEach((f, i) => {
+          slide.addShape(pres.shapes.RECTANGLE, {x:0.4, y:1.3+i*1.0, w:9.2, h:0.85, fill:{color:LIGHT_BG}, line:{color:'C4B5FD', pt:1}});
+          slide.addText(f, {x:0.6, y:1.35+i*1.0, w:8.8, h:0.75, fontSize:15, color:TEXT_DARK, fontFace:URDU_FONT, rtlMode:true, align:'right', valign:'middle'});
+        });
+        slide.addText('⭐ Challenge: ' + (w1.challenge||''), {x:0.5, y:4.6, w:9, h:0.5, fontSize:13, color:ACCENT, fontFace:'Calibri', bold:true});
+      }
+
+      // ── SLIDE 24: Writing 2 ──
+      {
+        const slide = addSlideWithHeader('✍️ Writing 2 — Differentiated Task', '3-level paragraph writing');
+        const w2 = c.writing2 || {};
+        const levels = [
+          {label:'⭐ Level 1 (2 sentences)', text:w2.level1_urdu||'', color:'E5F7E5'},
+          {label:'⭐⭐ Level 2 (3-4 sentences)', text:w2.level2_urdu||'', color:'FFF9C4'},
+          {label:'⭐⭐⭐ Level 3 (5+ sentences)', text:w2.level3_urdu||'', color:LIGHT_BG},
+        ];
+        levels.forEach((lv, i) => {
+          slide.addShape(pres.shapes.RECTANGLE, {x:0.3+i*3.2, y:1.2, w:3.0, h:3.8, fill:{color:lv.color}, line:{color:'E5E7EB', pt:1}});
+          slide.addText(lv.label, {x:0.35+i*3.2, y:1.25, w:2.9, h:0.5, fontSize:11, bold:true, color:PRIMARY, fontFace:'Calibri', align:'center'});
+          slide.addText(lv.text, {x:0.35+i*3.2, y:1.8, w:2.9, h:3.0, fontSize:12, color:TEXT_DARK, fontFace:URDU_FONT, rtlMode:true, align:'right', valign:'top'});
+        });
+      }
+
+      // ── SLIDE 25: Final Exit Ticket ──
+      {
+        const slide = addSlideWithHeader('Exit Ticket', 'Complete before leaving');
+        slide.addShape(pres.shapes.RECTANGLE, {x:0.4, y:1.3, w:4.4, h:3.5, fill:{color:LIGHT_BG}, line:{color:'C4B5FD', pt:1}});
+        slide.addText('🗣️ Speaking Task', {x:0.6, y:1.4, w:4, h:0.4, fontSize:12, bold:true, color:PRIMARY, fontFace:'Calibri'});
+        slide.addText(c.exit_speaking||'', {x:0.6, y:1.9, w:4, h:2.5, fontSize:14, color:TEXT_DARK, fontFace:URDU_FONT, rtlMode:true, align:'right', valign:'top'});
+        slide.addShape(pres.shapes.RECTANGLE, {x:5.2, y:1.3, w:4.4, h:3.5, fill:{color:'E0F2FE'}, line:{color:'BAE6FD', pt:1}});
+        slide.addText('✍️ Writing Task', {x:5.4, y:1.4, w:4, h:0.4, fontSize:12, bold:true, color:ACCENT, fontFace:'Calibri'});
+        slide.addText(c.exit_writing||'', {x:5.4, y:1.9, w:4, h:2.5, fontSize:14, color:TEXT_DARK, fontFace:URDU_FONT, rtlMode:true, align:'right', valign:'top'});
+      }
+
+      // ── SLIDE 26: Dua ──
+      {
+        const slide = pres.addSlide();
+        slide.background = {color: PRIMARY_DARK};
+        slide.addText('دعا', {x:0.5, y:1.2, w:9, h:0.9, fontSize:42, bold:true, color:WHITE, fontFace:URDU_FONT, rtlMode:true, align:'center'});
+        slide.addText('Dua for End of Lesson', {x:0.5, y:2.2, w:9, h:0.5, fontSize:20, color:'C4B5FD', fontFace:'Calibri', align:'center'});
+        slide.addText('اللهم انفعنا بما علمتنا', {x:0.5, y:3.0, w:9, h:0.6, fontSize:18, color:'A78BFA', fontFace:URDU_FONT, rtlMode:true, align:'center', italic:true});
+        slide.addText('"O Allah, benefit us with what You have taught us"', {x:0.5, y:3.7, w:9, h:0.4, fontSize:13, color:'7C3AED', fontFace:'Calibri', italic:true, align:'center'});
+      }
+
+      // ── SLIDE +: Reading Passage ──
+      {
+        const slide = addSlideWithHeader('Reading Passage — Year ' + m.yr + ' (' + m.yp.words + ' words)', 'Read and answer the questions');
+        const rd = c.reading || {};
+        slide.addText(rd.passage_urdu||'', {x:0.4, y:1.25, w:5.5, h:3.5, fontSize:13, color:TEXT_DARK, fontFace:URDU_FONT, rtlMode:true, align:'right', valign:'top'});
+        const qs = rd.questions || [];
+        const as = rd.answers || [];
+        qs.forEach((q, i) => {
+          slide.addText('Q' + (i+1) + ': ' + q.q, {x:6.2, y:1.3+i*0.75, w:3.5, h:0.35, fontSize:11, color:PRIMARY, fontFace:'Calibri', bold:true});
+          slide.addText(as[i]||'', {x:6.2, y:1.65+i*0.75, w:3.5, h:0.3, fontSize:10, color:TEXT_MID, fontFace:URDU_FONT, rtlMode:true, align:'right'});
+        });
+      }
+
+    } else {
+      // ── REVISION PPT ──
+      const addRoundDivider = (num, title) => {
+        const slide = pres.addSlide();
+        slide.background = {color: PRIMARY_DARK};
+        slide.addText('Round ' + num, {x:0.5, y:1.3, w:9, h:0.6, fontSize:18, color:'A78BFA', fontFace:'Calibri', align:'center'});
+        slide.addText(title, {x:0.5, y:1.9, w:9, h:1.2, fontSize:36, bold:true, color:WHITE, fontFace:'Calibri', align:'center'});
+        return slide;
+      };
+
+      // Slide 1: Title
+      {
+        const slide = pres.addSlide();
+        slide.background = {color: PRIMARY_DARK};
+        slide.addShape(pres.shapes.RECTANGLE, {x:0, y:0, w:0.4, h:5.625, fill:{color:ACCENT}, line:{color:ACCENT}});
+        slide.addText(m.short, {x:0.7, y:0.8, w:9, h:0.5, fontSize:14, bold:true, color:'C4B5FD', fontFace:'Calibri'});
+        slide.addText('Revision — ' + (c.topic||m.topic), {x:0.7, y:1.5, w:8.5, h:0.9, fontSize:30, bold:true, color:WHITE, fontFace:'Calibri'});
+        slide.addText(c.topic_urdu||'', {x:0.7, y:2.5, w:8.5, h:0.7, fontSize:22, color:'D8B4FE', fontFace:URDU_FONT, rtlMode:true, align:'right'});
+        slide.addText('Year ' + m.yr + ' · ' + m.term + ' · ' + m.pptDate, {x:0.7, y:3.5, w:8.5, h:0.4, fontSize:13, color:'A78BFA', fontFace:'Calibri'});
+      }
+
+      // Surah Fatiha
+      {
+        const slide = pres.addSlide();
+        slide.background = {color: PRIMARY_DARK};
+        slide.addText('سورۃ الفاتحہ', {x:0.5, y:1.5, w:9, h:1, fontSize:40, bold:true, color:WHITE, fontFace:URDU_FONT, rtlMode:true, align:'center'});
+        slide.addText('SURAH FATIHA', {x:0.5, y:2.6, w:9, h:0.6, fontSize:22, color:'C4B5FD', fontFace:'Calibri', align:'center'});
+      }
+
+      // Objectives
+      {
+        addSlideWithHeader('Revision Objectives', 'Today we are practising: ' + (c.topic||m.topic));
+      }
+
+      // Round 1: Brain Dump
+      addRoundDivider(1, '🧠 Brain Dump');
+      {
+        const slide = addSlideWithHeader('🧠 Brain Dump', '3 minutes — write everything you remember about this topic!');
+        slide.addShape(pres.shapes.RECTANGLE, {x:0.5, y:1.3, w:9, h:3.5, fill:{color:LIGHT_BG}, line:{color:'C4B5FD', pt:1}});
+        slide.addText('Topic: ' + (c.topic||m.topic), {x:1, y:2, w:8, h:0.5, fontSize:16, bold:true, color:PRIMARY, fontFace:'Calibri', align:'center'});
+        slide.addText('Write all the Urdu words and phrases you know!', {x:1, y:2.6, w:8, h:0.4, fontSize:13, color:TEXT_MID, fontFace:'Calibri', italic:true, align:'center'});
+        slide.addText('⏱ 3 minutes', {x:4, y:3.5, w:2, h:0.5, fontSize:16, bold:true, color:ACCENT, fontFace:'Calibri', align:'center'});
+      }
+
+      // Round 2: Vocab Blitz
+      addRoundDivider(2, '⚡ Vocab Blitz');
+      {
+        const slide = addSlideWithHeader('⚡ Vocab Blitz — Q1-5', 'Translate from English to Urdu');
+        const vb = (c.vocab_blitz?.q1_5)||[];
+        vb.forEach((v, i) => {
+          slide.addText((i+1) + '. ' + v.english, {x:0.5, y:1.3+i*0.72, w:9, h:0.6, fontSize:16, color:TEXT_DARK, fontFace:'Calibri', valign:'middle'});
+        });
+      }
+      {
+        const slide = addSlideWithHeader('⚡ Vocab Blitz — Q6-10', 'Translate from English to Urdu');
+        const vb = (c.vocab_blitz?.q6_10)||[];
+        vb.forEach((v, i) => {
+          slide.addText((i+6) + '. ' + v.english, {x:0.5, y:1.3+i*0.72, w:9, h:0.6, fontSize:16, color:TEXT_DARK, fontFace:'Calibri', valign:'middle'});
+        });
+      }
+      {
+        const slide = addSlideWithHeader('⚡ Vocab Blitz — Answers', 'Mark your work');
+        const all = [...(c.vocab_blitz?.q1_5||[]), ...(c.vocab_blitz?.q6_10||[])];
+        all.forEach((v, i) => {
+          slide.addText((i+1) + '. ' + v.english + ' = ' + v.urdu, {x:0.5, y:1.3+i*0.3, w:9, h:0.26, fontSize:12, color:TEXT_DARK, fontFace:'Calibri'});
+        });
+      }
+
+      // Round 3: Odd One Out
+      addRoundDivider(3, '🔍 Odd One Out');
+      {
+        const slide = addSlideWithHeader('🔍 Odd One Out — Sets A & B', 'Which word does not belong?');
+        (c.odd_one_out||[]).slice(0,2).forEach((o, i) => {
+          slide.addText('Set ' + String.fromCharCode(65+i) + ': ' + o.words.replace(/\|/g,' · '), {x:0.5, y:1.4+i*1.5, w:9, h:0.5, fontSize:15, color:TEXT_DARK, fontFace:URDU_FONT, rtlMode:true, align:'right'});
+        });
+      }
+      {
+        const slide = addSlideWithHeader('🔍 Odd One Out — Sets C & D', 'Which word does not belong?');
+        (c.odd_one_out||[]).slice(2,4).forEach((o, i) => {
+          slide.addText('Set ' + String.fromCharCode(67+i) + ': ' + o.words.replace(/\|/g,' · '), {x:0.5, y:1.4+i*1.5, w:9, h:0.5, fontSize:15, color:TEXT_DARK, fontFace:URDU_FONT, rtlMode:true, align:'right'});
+        });
+      }
+      {
+        const slide = addSlideWithHeader('🔍 Odd One Out — Answers', '');
+        (c.odd_one_out||[]).forEach((o, i) => {
+          slide.addText('Set ' + String.fromCharCode(65+i) + ': Odd one = ' + o.odd + ' — ' + o.reason, {x:0.5, y:1.3+i*0.8, w:9, h:0.65, fontSize:13, color:TEXT_DARK, fontFace:'Calibri'});
+        });
+      }
+
+      // Round 4: Broken Sentences
+      addRoundDivider(4, '🧩 Broken Sentences');
+      {
+        const slide = addSlideWithHeader('🧩 Broken Sentences', 'Rearrange the words into correct Urdu sentences');
+        (c.broken_sentences||[]).forEach((b, i) => {
+          slide.addText((i+1) + '. ' + b.scrambled.replace(/\|/g,' | '), {x:0.5, y:1.3+i*0.95, w:9, h:0.8, fontSize:14, color:TEXT_DARK, fontFace:URDU_FONT, rtlMode:true, align:'right', valign:'middle'});
+        });
+      }
+      {
+        const slide = addSlideWithHeader('🧩 Broken Sentences — Answers', '');
+        (c.broken_sentences||[]).forEach((b, i) => {
+          slide.addText((i+1) + '. ' + b.correct_urdu + ' (' + b.english + ')', {x:0.5, y:1.3+i*0.95, w:9, h:0.8, fontSize:13, color:TEXT_DARK, fontFace:'Calibri'});
+        });
+      }
+
+      // Round 5: Error Correction
+      addRoundDivider(5, '🔧 Error Correction');
+      {
+        const slide = addSlideWithHeader('🔧 Error Correction', 'Find and fix the mistake in each sentence');
+        (c.error_correction||[]).forEach((e, i) => {
+          slide.addText((i+1) + '. ❌ ' + e.wrong_urdu, {x:0.5, y:1.3+i*0.72, w:9, h:0.6, fontSize:14, color:'DC2626', fontFace:URDU_FONT, rtlMode:true, align:'right', valign:'middle'});
+        });
+      }
+      {
+        const slide = addSlideWithHeader('🔧 Error Correction — Answers', '');
+        (c.error_correction||[]).forEach((e, i) => {
+          slide.addText('✅ ' + e.correct_urdu + ' — ' + e.explanation, {x:0.5, y:1.3+i*0.72, w:9, h:0.6, fontSize:12, color:TEXT_DARK, fontFace:'Calibri', valign:'middle'});
+        });
+      }
+
+      // Round 6: Translation Sprint
+      addRoundDivider(6, '🏃 Translation Sprint');
+      {
+        const slide = addSlideWithHeader('🏃 Translation Sprint', 'Translate into Urdu — 5 minutes!');
+        (c.translation_sprint||[]).forEach((s, i) => {
+          slide.addText((i+1) + '. ' + s.english, {x:0.5, y:1.3+i*0.72, w:9, h:0.6, fontSize:15, color:TEXT_DARK, fontFace:'Calibri', valign:'middle'});
+        });
+        slide.addText('⏱ 5 minutes', {x:4, y:5.0, w:2, h:0.4, fontSize:14, bold:true, color:ACCENT, fontFace:'Calibri', align:'center'});
+      }
+      {
+        const slide = addSlideWithHeader('🏃 Translation Sprint — Answers', '');
+        (c.translation_answers||[]).forEach((a, i) => {
+          slide.addText((i+1) + '. ' + a, {x:0.5, y:1.3+i*0.72, w:9, h:0.6, fontSize:14, color:PRIMARY, fontFace:URDU_FONT, rtlMode:true, align:'right', valign:'middle'});
+        });
+      }
+
+      // Round 7: Last Man Standing
+      addRoundDivider(7, '🏆 Last Man Standing');
+      {
+        const slide = addSlideWithHeader('🏆 Last Man Standing — Rules', 'The last student standing wins!');
+        const lms = c.last_man_standing || {};
+        (lms.question_types||['Translate word','Give example sentence','Spell in Urdu','Give English meaning']).forEach((qt, i) => {
+          slide.addText('📌 ' + qt, {x:0.5, y:1.5+i*0.7, w:9, h:0.55, fontSize:15, color:TEXT_DARK, fontFace:'Calibri', valign:'middle'});
+        });
+        slide.addText('Sit down if you cannot answer in 5 seconds!', {x:0.5, y:4.7, w:9, h:0.4, fontSize:13, color:ACCENT, fontFace:'Calibri', italic:true});
+      }
+
+      // Round 8: Writing Challenge
+      addRoundDivider(8, '✍️ Writing Challenge');
+      {
+        const slide = addSlideWithHeader('✍️ Writing Challenge', '8 minutes — write as much as you can!');
+        const wc = c.writing_challenge || {};
+        slide.addText('Must include:', {x:0.5, y:1.3, w:9, h:0.4, fontSize:13, bold:true, color:PRIMARY, fontFace:'Calibri'});
+        (wc.must_include||[]).forEach((item, i) => {
+          slide.addText('✓ ' + item, {x:0.5, y:1.8+i*0.42, w:9, h:0.36, fontSize:13, color:TEXT_DARK, fontFace:'Calibri'});
+        });
+        if (wc.challenge) slide.addText('⭐ Challenge: ' + wc.challenge, {x:0.5, y:4.1, w:9, h:0.35, fontSize:12, bold:true, color:ACCENT, fontFace:'Calibri'});
+        if (wc.super_challenge) slide.addText('🌟 Super: ' + wc.super_challenge, {x:0.5, y:4.5, w:9, h:0.35, fontSize:12, bold:true, color:'9333EA', fontFace:'Calibri'});
+      }
+
+      // Self Assessment
+      {
+        const slide = addSlideWithHeader('Self Assessment Grid', 'Traffic light your confidence');
+        const cols = ['Topic/Skill','🔴 Not yet','🟡 Getting there','🟢 Confident'];
+        const rows = [['Vocabulary','','',''],['Grammar','','',''],['Reading','','',''],['Writing','','',''],['Speaking','','','']];
+        const tableData = [
+          cols.map(h => ({text:h, options:{fill:{color:PRIMARY}, color:WHITE, bold:true, fontSize:11}})),
+          ...rows.map((row, ri) => row.map((cell, ci) => ({text:cell, options:{fill:{color:ri%2===0?LIGHT_BG:WHITE}, fontSize:11}})))
+        ];
+        slide.addTable(tableData, {x:0.5, y:1.3, w:9, h:3.5, colW:[2.5,2.1,2.1,2.3]});
+      }
+
+      // Dua
+      {
+        const slide = pres.addSlide();
+        slide.background = {color: PRIMARY_DARK};
+        slide.addText('دعا', {x:0.5, y:1.2, w:9, h:0.9, fontSize:42, bold:true, color:WHITE, fontFace:URDU_FONT, rtlMode:true, align:'center'});
+        slide.addText('Dua for End of Lesson', {x:0.5, y:2.2, w:9, h:0.5, fontSize:20, color:'C4B5FD', fontFace:'Calibri', align:'center'});
+      }
+    }
+
+    const topicSlug = (c.topic||m.topic).replace(/\s+/g,'_').slice(0,25);
+    const fileName = 'Urdu_' + (m.type==='lesson'?'Lesson':'Revision') + '_' + m.short.replace(/\s+/g,'_') + '_Y' + m.yr + '_' + topicSlug + '.pptx';
+    await pres.writeFile({fileName});
+    btn.textContent = '✅ PPTX Downloaded!';
+    btn.style.background = '#16A34A';
+    document.getElementById('dlStatus').style.display = 'block';
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.className = 'dl-btn pptx-' + theme();
+      btn.textContent = '📊 Download PPTX';
+      btn.style.background = '';
+    }, 4000);
+  } catch(err) {
+    console.error(err);
+    btn.disabled = false;
+    btn.className = 'dl-btn pptx-' + theme();
+    btn.textContent = '📊 Download PPTX';
+    showError('PPTX build failed: ' + err.message);
+  }
+}
+
+// ── TXT DOWNLOAD ──────────────────────────────────────────────────────────
+function downloadTxt() {
+  if (!genData) return;
+  const {content: c, meta: m} = genData;
+  const lines = ['URDU PPT — AI GENERATED\n' + '='.repeat(40) +
+    '\nType:   ' + (m.type==='lesson'?'LESSON PPT':'REVISION PPT') +
+    '\nSchool: ' + m.school + '\nDate:   ' + m.pptDate + '\nYear:   Year ' + m.yr +
+    '\nTerm:   ' + m.term + '\nLesson: ' + m.les + '\nWeek:   Week ' + m.wk +
+    '\nTopic:  ' + c.topic + ' / ' + (c.topic_urdu||'') + '\n'];
+
+  if (m.type === 'lesson') {
+    lines.push('DO NOW:\n  Urdu:    ' + (c.do_now_urdu||'') + '\n  English: ' + (c.do_now_english||'') + '\n');
+    lines.push('VOCABULARY:\n' + (c.vocabulary||[]).map(v=>'  '+v.number+'. '+v.english+' = '+v.urdu).join('\n') + '\n');
+    lines.push('READING PASSAGE (' + (c.reading?.author||'') + '):\n  ' + (c.reading?.passage_urdu||'') + '\n');
+    lines.push('QUESTIONS:\n' + (c.reading?.questions||[]).map((q,i)=>'  '+(i+1)+'. '+q.q).join('\n') + '\nANSWERS:\n' + (c.reading?.answers||[]).map((a,i)=>'  '+(i+1)+'. '+a).join('\n') + '\n');
+    lines.push('EXIT TICKETS:\n  Speaking: '+(c.exit_speaking||'')+'\n  Writing:  '+(c.exit_writing||''));
+  } else {
+    lines.push('VOCAB BLITZ:\n' + [...(c.vocab_blitz?.q1_5||[]),...(c.vocab_blitz?.q6_10||[])].map((v,i)=>'  '+(i+1)+'. '+v.english+' = '+v.urdu).join('\n') + '\n');
+    lines.push('TRANSLATION SPRINT:\n' + (c.translation_sprint||[]).map((s,i)=>'  '+(i+1)+'. '+s.english).join('\n') + '\nANSWERS:\n' + (c.translation_answers||[]).map((a,i)=>'  '+(i+1)+'. '+a).join('\n'));
+  }
+
+  const blob = new Blob([lines.join('\n')], {type: 'text/plain;charset=utf-8'});
+  const a = Object.assign(document.createElement('a'), {
+    href: URL.createObjectURL(blob),
+    download: 'Urdu_' + (m.type==='lesson'?'Lesson':'Revision') + '_Y' + m.yr + '_' + (c.topic||'').replace(/\s+/g,'_').slice(0,20) + '.txt'
+  });
+  a.click(); URL.revokeObjectURL(a.href);
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+document.getElementById('pptDate').value = new Date().toISOString().split('T')[0];
+updateYearHint();
+</script>
+</body>
+</html>
